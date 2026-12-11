@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(ww_android)
+add_subdirectory(SDL EXCLUDE_FROM_ALL)
+file(GLOB RECOMP_SOURCES ../../../../../recomp/*.cpp)
+add_library(main SHARED src/main.cpp ${RECOMP_SOURCES})
+target_link_libraries(main SDL3::SDL3 GLESv3 EGL log android)
